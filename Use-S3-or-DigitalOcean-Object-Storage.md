@@ -6,6 +6,6 @@ helm upgrade|install release helpyio/helpy \
  --set storage.secret=your-secret \
  --set storage.region=your-region \
  --set storage.endPoint=your-endpoint \
- --set storage.bucket=your-bucket 
+ --set storage.bucketName=your-bucket 
 ```
 
