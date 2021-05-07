@@ -1,4 +1,10 @@
-There are multiple ways to encrypt traffic with SSL and Helm/Kubernetes. The method described here uses nginx-ingress and Lets Encrypt to automatically provision and deploy a cert.
+There are multiple ways to encrypt traffic with SSL and Helm/Kubernetes. The method described here uses Nginx-ingress and Lets Encrypt to automatically provision and deploy a cert.
+
+This assumes you already have your cluster up and running.  If not, run something like this
+
+```
+helm install first-release helpyio/helpy
+```
 
 1. Install nginx ingress
 
@@ -7,7 +13,17 @@ helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
 helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true
 ```
-2. Next install the cert-manager
+
+2. Configure Helpy to use the Ingress. You will need a domain name with DNS entries to point
+to the cluster
+
+```
+helm upgrade first-release helpyio/helpy \
+  --set ingress.enabled=true \
+  --set appHostName=you.full.domain
+```
+
+3. Next install the cert-manager to provision an auto renewing cert
 
 ```
 kubectl create namespace cert-manager
