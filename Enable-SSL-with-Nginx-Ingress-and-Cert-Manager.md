@@ -6,7 +6,7 @@ This assumes you already have your cluster up and running.  If not, run somethin
 helm install first-release helpyio/helpy
 ```
 
-1. Install nginx ingress
+**1. Install nginx ingress controller**
 
 ```
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
@@ -14,7 +14,7 @@ helm repo update
 helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true
 ```
 
-2. Configure Helpy to use the Ingress. 
+**2. Configure Helpy to use the Ingress **
 
 ```
 helm upgrade first-release helpyio/helpy \
@@ -22,9 +22,11 @@ helm upgrade first-release helpyio/helpy \
   --set appHostName=you.full.domain
 ```
 
-3. Set up a domain name with DNS entries to point to the cluster IP Address
+**3. Set up a domain name with DNS entries to point to the cluster IP Address**
 
-4. Configure the cluster to enable SSL
+Log into your DNS settings and create a subdomain record for `support.yoursite.com`
+
+**4. Configure the cluster to enable SSL**
 
 ```
 helm upgrade first-release helpyio/helpy \
@@ -32,7 +34,7 @@ helm upgrade first-release helpyio/helpy \
   --set sslEmail=your.address@hostname.com
 ```
 
-5. Next install the cert-manager to provision an auto renewing cert
+**5. Next install the cert-manager to provision an auto renewing cert**
 
 ```
 kubectl create namespace cert-manager
