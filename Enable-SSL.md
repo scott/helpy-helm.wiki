@@ -14,8 +14,7 @@ helm repo update
 helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true
 ```
 
-2. Configure Helpy to use the Ingress. You will need a domain name with DNS entries to point
-to the cluster
+2. Configure Helpy to use the Ingress. 
 
 ```
 helm upgrade first-release helpyio/helpy \
@@ -23,7 +22,9 @@ helm upgrade first-release helpyio/helpy \
   --set appHostName=you.full.domain
 ```
 
-3. Next install the cert-manager to provision an auto renewing cert
+3. Set up a domain name with DNS entries to point to the cluster IP Address
+
+4. Next install the cert-manager to provision an auto renewing cert
 
 ```
 kubectl create namespace cert-manager
