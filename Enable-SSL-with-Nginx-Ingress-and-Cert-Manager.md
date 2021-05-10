@@ -28,7 +28,9 @@ helm upgrade first-release helpyio/helpy \
 
 ```
 helm upgrade first-release helpyio/helpy \
-  --set enableSSL=true
+  --set enableSSL=true \
+  --set sslEmail=your.address@hostname.com
+```
 
 5. Next install the cert-manager to provision an auto renewing cert
 
