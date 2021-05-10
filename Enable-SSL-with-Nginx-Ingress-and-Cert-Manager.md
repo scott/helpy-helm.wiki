@@ -24,7 +24,13 @@ helm upgrade first-release helpyio/helpy \
 
 3. Set up a domain name with DNS entries to point to the cluster IP Address
 
-4. Next install the cert-manager to provision an auto renewing cert
+4. Configure the cluster to enable SSL
+
+```
+helm upgrade first-release helpyio/helpy \
+  --set enableSSL=true
+
+5. Next install the cert-manager to provision an auto renewing cert
 
 ```
 kubectl create namespace cert-manager
