@@ -29,3 +29,11 @@ helm repo update
 helm install release helpyio/helpy
 ```
 
+Finally, in order to make Helpy accessible, we'll use Metallb, which is integrated into Microk8s.  You will need the IP address of the VM you are deploying to for this step:
+
+```
+microk8s enable metallb
+```
+When prompted for a range of IPS, enter `your_ip_address-your_ip_address`
+
+Thats it!  You should be able to access Helpy on Kubernetes by voting the IP address you gave above.
