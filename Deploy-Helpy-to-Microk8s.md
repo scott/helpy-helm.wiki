@@ -10,7 +10,7 @@ If you are like me, you may want to change the CLI commands to be a little more 
 
 ```
 echo "alias kubectl='microk8s kubectl'" >> ~/.bashrc
-alias "helm='microk8s helm3'" >> ~/.bashrc
+echo "alias helm='microk8s helm3'" >> ~/.bashrc
 source ~/.bashrc
 ```
 
