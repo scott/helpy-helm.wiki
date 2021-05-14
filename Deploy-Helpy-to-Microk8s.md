@@ -4,7 +4,6 @@ Microk8s is a "Low-ops, minimal production Kubernetes, for devs, cloud, clusters
 sudo snap install microk8s --classic
 sudo usermod -a -G microk8s $USER
 sudo chown -f -R $USER ~/.kube
-sudo microk8s config > ~/.kube/config
 ```
 
 If you are like me, you may want to change the CLI commands to be a little more manageable with the following aliases:
