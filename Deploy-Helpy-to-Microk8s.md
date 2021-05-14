@@ -21,19 +21,20 @@ microk8s enable helm3
 microk8s enable dns
 ```
 
-Next we will enable services in MicroK8s and install the helm chart for Helpy.  This will bootstrap a Helpy cluster complete with a database installed in the cluster.  
+Next, in order to make Helpy accessible, we'll use Metallb, which is integrated into Microk8s.  You will need the IP address of the VM you are deploying to for this step:
+
+```
+microk8s enable metallb
+```
+
+When prompted for a range of IPS, enter `your_ip_address-your_ip_address`
+
+Finally we will install the helm chart for Helpy.  This will bootstrap a Helpy cluster complete with a database installed in the cluster.  
 
 ```
 helm repo add helpyio https://scott.github.io/helpy-helm/
 helm repo update
 helm install release helpyio/helpy
 ```
-
-Finally, in order to make Helpy accessible, we'll use Metallb, which is integrated into Microk8s.  You will need the IP address of the VM you are deploying to for this step:
-
-```
-microk8s enable metallb
-```
-When prompted for a range of IPS, enter `your_ip_address-your_ip_address`
 
 Thats it!  You should be able to access Helpy on Kubernetes by voting the IP address you gave above.
