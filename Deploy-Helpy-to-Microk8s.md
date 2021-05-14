@@ -1,4 +1,4 @@
-Microk8s is a "Low-ops, minimal production Kubernetes, for devs, cloud, clusters, workstations, Edge and IoT."  It is perfect for standing up a quick cluster for either testing or production purposes.
+Microk8s is a "Low-ops, minimal production Kubernetes, for devs, cloud, clusters, workstations, Edge and IoT."  It is perfect for standing up a quick cluster for either testing or production purposes.  Note: You will want a minimum of 4GB of RAM and 2 CPUs on the VM to make this work.
 
 ```
 sudo snap install microk8s --classic
