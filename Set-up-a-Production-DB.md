@@ -29,7 +29,8 @@ Next, add the database connection information in the Postgresql section:
 ### Update the cluster to use the new database
 
 **WARNING: WHEN YOU DO THIS, ALL DATA STORED ON THE INTERNAL CLUSTER DATABASE WILL BE LOST PERMANENTLY**
-When you are ready, upgrade the cluster with the new settings.  Note, your pods will not run after you upgrade, because you still need to set up the new database.
+
+When you are ready, upgrade the cluster with the new settings.  Note, your containers will not run after you upgrade, because you still need to set up the new database.
 
 ```
 helm upgrade helpy helpyio/helpy -n helpy -f path/to/your.values.yaml
