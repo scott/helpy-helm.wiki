@@ -40,5 +40,5 @@ helm upgrade helpy helpyio/helpy -n helpy -f path/to/your.values.yaml
 We will now set up the new database using a utility job that migrates and seeds the database:
 
 ```
-kk apply -f https:// -n helpy
+kubectl apply -f https://raw.githubusercontent.com/scott/helpy-helm/master/charts/helpy/utilities/setup-db.yml -n helpy
 ```
