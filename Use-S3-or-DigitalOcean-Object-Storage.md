@@ -13,7 +13,7 @@ storage:
   remote: true
 ```
 
-Next, add the database connection information in the Postgresql section:
+Next, add the connection information in the Storage section:
 
 ```
 # Storage
