@@ -37,3 +37,7 @@ When you are ready, upgrade the cluster with the new settings.
 ```
 helm upgrade helpy helpyio/helpy -n helpy -f path/to/your.values.yaml
 ```
+
+### A note about Minio
+
+You may see Minio referenceed in the values file.  This currently does not work correctly so treat it as experimental and if you get it working, please submit a PR.
