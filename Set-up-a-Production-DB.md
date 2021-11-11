@@ -2,6 +2,8 @@
 
 When you first deploy the Helm chart, Helpy will work immediately, using a Postgres database which is hosted within the cluster.  This has the benefit of zero-configuration, but is not ideal for most production work.  Setting up a separate Postgres instance using a DBAAS such as Amazon RDS or DigitalOcean Managed Postgres is recommended.
 
+Helpy currently works best with version 10 of Postgresql.
+
 Once you have created this remote database service, you can configure Helpy Pro to use it as described below:
 
 ### Connect the K8s Cluster to the new service
